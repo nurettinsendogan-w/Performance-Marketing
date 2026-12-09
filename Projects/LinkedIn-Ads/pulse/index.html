@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkedIn Ads Pulse</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="Navigation">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#0a66c2"/><path d="M7 20h4l3-8 4 12 3-6h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>Ads Pulse</b><span>Workiom Türkiye · LinkedIn</span></div>
+    </div>
+    <nav class="nav" id="tabs" role="tablist" aria-label="Sections">
+      <button type="button" role="tab" data-tab="overview" aria-selected="true"><i>◎</i>Overview</button>
+      <button type="button" role="tab" data-tab="fix" aria-selected="false"><i>⚑</i>Fix list <span class="count bad" id="fix-count"></span></button>
+      <button type="button" role="tab" data-tab="postclick" aria-selected="false"><i>↗</i>Post-click</button>
+      <button type="button" role="tab" data-tab="forms" aria-selected="false"><i>▤</i>Lead forms</button>
+      <button type="button" role="tab" data-tab="creative" aria-selected="false"><i>◧</i>Creative &amp; audience</button>
+      <button type="button" role="tab" data-tab="periods" aria-selected="false"><i>▥</i>Periods</button>
+      <button type="button" role="tab" data-tab="actions" aria-selected="false"><i>✓</i>Actions <span class="count" id="task-count"></span></button>
+      <button type="button" role="tab" data-tab="changes" aria-selected="false"><i>↻</i>Changes</button>
+    </nav>
+    <div class="side-foot">
+      <p id="whoami"></p>
+      <p id="sync-line"></p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="bar">
+      <div class="bar-l">
+        <h1 id="page-title">Overview</h1>
+        <p class="meta" id="meta" aria-live="polite"></p>
+      </div>
+      <div class="bar-r">
+        <div class="seg" role="radiogroup" aria-label="Date range" id="range">
+          <button type="button" role="radio" data-days="7" aria-checked="true">7d</button>
+          <button type="button" role="radio" data-days="14" aria-checked="false">14d</button>
+          <button type="button" role="radio" data-days="30" aria-checked="false">30d</button>
+          <button type="button" role="radio" data-days="90" aria-checked="false">90d</button>
+          <button type="button" role="radio" data-days="0" aria-checked="false">All</button>
+        </div>
+        <button type="button" class="btn" id="refresh">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="filters" id="filters" aria-label="Filters">
+      <label class="search">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.2 13.2 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="sr">Search</span>
+        <input type="search" id="q" placeholder="Search campaign, ad set, ad, page…" autocomplete="off">
+      </label>
+      <div class="fgroup"><span class="flabel" id="fl-dest">Destination</span>
+        <div class="seg sm" role="radiogroup" aria-labelledby="fl-dest" data-filter="dest">
+          <button type="button" role="radio" data-v="all" aria-checked="true">All</button>
+          <button type="button" role="radio" data-v="web" aria-checked="false">Website</button>
+          <button type="button" role="radio" data-v="lead" aria-checked="false">Lead form</button>
+          <button type="button" role="radio" data-v="other" aria-checked="false">Other</button>
+        </div>
+      </div>
+      <div class="fgroup"><span class="flabel" id="fl-lang">Ad language</span>
+        <div class="seg sm" role="radiogroup" aria-labelledby="fl-lang" data-filter="lang">
+          <button type="button" role="radio" data-v="all" aria-checked="true">All</button>
+          <button type="button" role="radio" data-v="TR" aria-checked="false">TR</button>
+          <button type="button" role="radio" data-v="EN" aria-checked="false">EN</button>
+        </div>
+      </div>
+      <label class="fgroup"><span class="flabel">Campaign</span>
+        <select id="f-camp"><option value="all">All campaigns</option></select>
+      </label>
+      <label class="toggle"><input type="checkbox" id="f-partner"><span>Include Partner Day</span></label>
+      <button type="button" class="linkbtn" id="reset" hidden>Reset filters</button>
+      <p class="fnote" id="filter-note"></p>
+    </section>
+
+    <main class="wrap">
+      <div class="banner" id="banner" hidden></div>
+
+      <!-- OVERVIEW -->
+      <section class="panel" data-panel="overview">
+        <section class="hero" id="hero"><div class="skel dark" style="height:210px"></div></section>
+        <div class="section-h">
+          <h2>Metric scorecards</h2>
+          <p>Each metric judged on its own against this account's baseline (the 90 days before the selected range) and its best month. Click a card for the ads behind it.</p>
+        </div>
+        <div class="scorecards" id="scorecards"><div class="skel" style="height:300px"></div></div>
+        <section class="grid two">
+          <div class="card">
+            <div class="card-head"><h2>Funnel</h2><span class="note">Where people drop out · click a stage for its ads</span></div>
+            <div id="funnel"><div class="skel" style="height:260px"></div></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Signals</h2><span class="note">Computed from the data in this range</span></div>
+            <div class="signals" id="signals"><div class="skel" style="height:220px"></div></div>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-head">
+            <h2>Daily trend</h2>
+            <select id="trend-metric" aria-label="Trend metric"></select>
+          </div>
+          <p class="note" id="trend-note"></p>
+          <div class="chart" id="chart-trend"><div class="skel" style="height:260px"></div></div>
+        </section>
+        <details class="card insight" id="insight" open>
+          <summary class="card-head"><h2>Morning analysis</h2><span class="chip" id="insight-date"></span></summary>
+          <div id="insight-body"><div class="skel" style="height:160px"></div></div>
+        </details>
+      </section>
+
+      <!-- FIX LIST -->
+      <section class="panel" data-panel="fix" hidden>
+        <div class="lead-in row">
+          <div>
+            <h2>Ads to fix or pause</h2>
+            <p>Running ads ranked by how much they spend for how little they return in the selected range. An ad shows up when it is clearly below the account on clicks or on outcomes. “Suggest pause” opens a task for Oğuzhan Yılmaz in the Tasks list; nothing is changed on LinkedIn from here.</p>
+          </div>
+          <div class="pair">
+            <span class="flabel">Show</span>
+            <div class="seg sm" role="radiogroup" aria-label="Show" id="fix-scope">
+              <button type="button" role="radio" data-v="flag" aria-checked="true">Flagged</button>
+              <button type="button" role="radio" data-v="all" aria-checked="false">All running ads</button>
+            </div>
+          </div>
+        </div>
+        <div class="fix-summary" id="fix-summary"></div>
+        <p class="inline-msg" id="fix-msg" role="status" hidden></p>
+        <div class="fixlist" id="fixlist"><div class="skel" style="height:320px"></div></div>
+        <section class="card">
+          <div class="card-head"><h2>Pause suggestions</h2><span class="note">From the Tasks list · newest first</span></div>
+          <div id="pause-log"></div>
+        </section>
+      </section>
+
+      <!-- POST-CLICK -->
+      <section class="panel" data-panel="postclick" hidden>
+        <div class="lead-in">
+          <h2>Where do the clicks go, and what happens there?</h2>
+          <p>Each ad's landing page comes from the <b>Landing Page URL</b> field in the Ads list (query parameters removed). Site clicks are LinkedIn's <b>Clicks to Landing Page</b>.</p>
+        </div>
+        <section class="card">
+          <div class="card-head"><h2>Landing pages</h2><span class="note" id="pages-note"></span></div>
+          <div class="pagebars" id="page-bars"></div>
+          <div class="tablewrap" id="pages-table"></div>
+        </section>
+        <section class="grid two">
+          <div class="card">
+            <div class="card-head"><h2>Language match</h2><span class="note">Ad language × page language, site clicks</span></div>
+            <div id="lang-matrix"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>UTM tagging</h2><span class="note">Site clicks with and without utm_source</span></div>
+            <div id="utm"></div>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2>Page audit</h2><span class="chip">Claude audit · 3–4 Dec 2026</span></div>
+          <p class="note">Static review: the pages were checked by hand, so this section does not update when a page changes. Interpretations are marked <i>(inference)</i>.</p>
+          <div class="audit" id="audit"></div>
+        </section>
+      </section>
+
+      <!-- LEAD FORMS -->
+      <section class="panel" data-panel="forms" hidden>
+        <div class="lead-in">
+          <h2>Lead forms: from open to submit</h2>
+          <p>Forms come from the <b>Lead Gen Forms</b> list; numbers come from the selected period's results of the ads linked to each form. An ad linked to several forms counts in each of them.</p>
+        </div>
+        <div class="scorecards compact" id="form-kpis"></div>
+        <div class="forms" id="forms"><div class="skel" style="height:220px"></div></div>
+      </section>
+
+      <!-- CREATIVE -->
+      <section class="panel" data-panel="creative" hidden>
+        <section class="grid two">
+          <div class="card">
+            <div class="card-head">
+              <h2>Breakdown</h2>
+              <div class="pair">
+                <select id="bd-dim" aria-label="Break down by"></select>
+                <select id="bd-metric" aria-label="Breakdown metric"></select>
+              </div>
+            </div>
+            <p class="note" id="bd-note"></p>
+            <div class="bars" id="chart-bd"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Efficiency map</h2><span class="note" id="sc-note"></span></div>
+            <p class="note">Each dot is an ad. Right = higher CTR, lower = cheaper site clicks; dot size = spend. Bottom-right is best.</p>
+            <div class="chart" id="chart-scatter"></div>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-head">
+            <h2>Explorer</h2>
+            <div class="pair">
+              <div class="seg sm" role="radiogroup" aria-label="Group rows by" id="ex-group"></div>
+              <button type="button" class="ghost" id="ex-csv">Download CSV</button>
+            </div>
+          </div>
+          <p class="note">Click a column to sort, click a row to see what makes up its numbers.</p>
+          <div class="tablewrap tall" id="ex-table"></div>
+        </section>
+      </section>
+
+      <!-- PERIODS -->
+      <section class="panel" data-panel="periods" hidden>
+        <section class="card">
+          <div class="card-head">
+            <h2>Period comparison</h2>
+            <div class="seg sm" role="radiogroup" aria-label="Period unit" id="per-gran">
+              <button type="button" role="radio" data-v="month" aria-checked="true">Month</button>
+              <button type="button" role="radio" data-v="quarter" aria-checked="false">Quarter</button>
+            </div>
+          </div>
+          <p class="note">Full history, independent of the date range above; filters and the Partner Day setting apply. The best value in each column is highlighted (among periods with at least 1,000 impressions).</p>
+          <div class="chart" id="chart-periods"></div>
+          <div class="tablewrap" id="periods-table"></div>
+        </section>
+      </section>
+
+      <!-- ACTIONS -->
+      <section class="panel" data-panel="actions" hidden>
+        <div class="lead-in row">
+          <div>
+            <h2>Actions</h2>
+            <p>The LinkedIn Ads › <b>Tasks</b> list. Change status here; details and assignment are in Workiom.</p>
+          </div>
+          <div class="seg sm" role="radiogroup" aria-label="Tasks shown" id="task-scope">
+            <button type="button" role="radio" data-v="open" aria-checked="true">Open</button>
+            <button type="button" role="radio" data-v="all" aria-checked="false">All</button>
+          </div>
+        </div>
+        <p class="inline-msg" id="task-msg" role="status" hidden></p>
+        <div class="board" id="board"><div class="skel" style="height:300px"></div></div>
+      </section>
+
+      <!-- CHANGES -->
+      <section class="panel" data-panel="changes" hidden>
+        <div class="lead-in row">
+          <div>
+            <h2>What changed in the account?</h2>
+            <p>The morning sync writes LinkedIn changes to the <b>ChangeLog</b> list; decisions recorded as <b>Decision ·</b> notes in Campaign Notes appear next to them.</p>
+          </div>
+          <div class="seg sm" role="radiogroup" aria-label="Level" id="cl-level"></div>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog id="drill" aria-labelledby="drill-title">
+  <div class="dlg">
+    <div class="dlg-head">
+      <button type="button" class="ghost" id="drill-back" hidden>← Back</button>
+      <div class="dlg-titles">
+        <h2 id="drill-title"></h2>
+        <p class="note" id="drill-sub"></p>
+      </div>
+      <button type="button" class="icon" id="drill-close" aria-label="Close">✕</button>
+    </div>
+    <div class="dlg-kpis" id="drill-kpis"></div>
+    <div class="dlg-bar"><div class="seg sm" role="radiogroup" aria-label="Group by" id="drill-group"></div></div>
+    <div class="tablewrap" id="drill-table"></div>
+  </div>
+</dialog>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <form class="dlg narrow" method="dialog" id="confirm-form">
+    <h2 id="confirm-title">Suggest pausing this ad?</h2>
+    <div id="confirm-body"></div>
+    <p class="inline-msg err" id="confirm-err" hidden></p>
+    <div class="dlg-actions">
+      <button type="button" class="ghost" id="confirm-cancel">Cancel</button>
+      <button type="submit" class="danger" id="confirm-ok">Create task</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="tip" id="tip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
