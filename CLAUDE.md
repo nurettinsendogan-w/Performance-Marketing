@@ -16,6 +16,14 @@ Read `README.md` first, then the project folder you are working in
   the owner's Mac). If a credential lands in the chat by accident, do not use
   it; recommend rotating it.
 
+## Cloud environment
+- All scheduled tasks run in the environment **`performance-ads-sync`**
+  (`env_01LvCe1KMafD14J9i7Cg6kHT`; named `linkedin-ads-sync` until 2026-12-11).
+  It holds the LinkedIn token and the Google Ads OAuth values
+  (`GOOGLE_ADS_CLIENT_ID`, `GOOGLE_ADS_CLIENT_SECRET`, `GOOGLE_ADS_REFRESH_TOKEN`).
+- This chat's own workspace cannot reach ad-platform APIs; anything that calls
+  them runs as a scheduled task in that environment.
+
 ## Workiom
 - Read and write Workiom only through the Workiom MCP connector.
 - Never delete Workiom records. Never resend a create batch; check what already

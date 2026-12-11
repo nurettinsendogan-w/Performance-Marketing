@@ -22,7 +22,7 @@ Everything a new session needs to continue. The detailed log before
 ### Daily sync (unchanged)
 - Scheduled task "LinkedIn Ads daily sync (08:00 Istanbul)",
   `trig_01VNus8RCfne2ZUxmRm3qnJ9`, cron `0 5 * * *` UTC, environment
-  `linkedin-ads-sync` (`env_01LvCe1KMafD14J9i7Cg6kHT`). Created through the API,
+  `performance-ads-sync` (`env_01LvCe1KMafD14J9i7Cg6kHT`, renamed from `linkedin-ads-sync` on 2026-12-11). Created through the API,
   so it can't be edited from a chat session. Runbook: `linkedin-ads-mcp/sync/SYNC.md`.
 - Writes "Daily analysis · <date>" in Campaign Notes and commits `sync/state`.
 

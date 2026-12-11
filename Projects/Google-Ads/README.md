@@ -25,11 +25,13 @@ Google Cloud project, and no manager (MCC) account or API Center is needed
 - [ ] **OAuth client** (Desktop app), consent screen Internal, or External set to
       "In production" (in "Testing", refresh tokens expire after 7 days); scope
       `https://www.googleapis.com/auth/adwords`.
-- [ ] **Refresh token**: one-time local command, signed in with a Google user
+- [x] **Refresh token**: one-time local command, signed in with a Google user
       that can see the ad account.
 - [ ] **Account IDs** (not secret): customer ID of each ad account to report, and
       which operation it belongs to (TR / KSA / SYR); each is reported separately.
-- [ ] **Cloud environment**: enter OAuth client ID + secret and refresh token;
+- [x] **Cloud environment** `performance-ads-sync`: OAuth client ID + secret and
+      refresh token entered as `GOOGLE_ADS_CLIENT_ID`, `GOOGLE_ADS_CLIENT_SECRET`,
+      `GOOGLE_ADS_REFRESH_TOKEN` (2026-12-11);
       network access must allow `googleads.googleapis.com` and `oauth2.googleapis.com`.
 
 ### Claude
