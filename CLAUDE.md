@@ -20,7 +20,8 @@ Read `README.md` first, then the project folder you are working in
 - All scheduled tasks run in the environment **`performance-ads-sync`**
   (`env_01LvCe1KMafD14J9i7Cg6kHT`; named `linkedin-ads-sync` until 2026-12-11).
   It holds the LinkedIn token and the Google Ads OAuth values
-  (`GOOGLE_ADS_CLIENT_ID`, `GOOGLE_ADS_CLIENT_SECRET`, `GOOGLE_ADS_REFRESH_TOKEN`).
+  (`GOOGLE_ADS_CLIENT_ID`, `GOOGLE_ADS_CLIENT_SECRET`, `GOOGLE_ADS_REFRESH_TOKEN`)
+  and, for structure builds, `WORKIOM_API_KEY` / `WORKIOM_BASE_URL`.
 - This chat's own workspace cannot reach ad-platform APIs; anything that calls
   them runs as a scheduled task in that environment.
 
@@ -31,7 +32,14 @@ Read `README.md` first, then the project folder you are working in
   (https://w.workiom.com/interface/performance-ads/). The old interface
   `linkedin-ads-pulse` only redirects there; don't publish dashboard versions to it.
   Always refer to apps and lists by ID in code and runbooks, never by name.
-- Read and write Workiom only through the Workiom MCP connector.
+- Read and write Workiom **records** only through the Workiom MCP connector.
+- Workiom **structure** (lists, fields, views, forms, layouts, automations, reports) is
+  built with `nurettinsendogan-w/workiom-builder` (spec → `validate_spec.py` →
+  `dry_run.py` → `main.py build`). Specs live in `Workiom/apps/` here, builder state in
+  `Workiom/state/`. Live builds run as one-off scheduled tasks in `performance-ads-sync`,
+  which holds `WORKIOM_API_KEY` (owner's decision, 2026-12-11); never in chat or files.
+  The builder matches by name, only creates, and re-applies app icon/colour/description:
+  keep those equal to the live app.
 - Never delete Workiom records. Never resend a create batch; check what already
   exists first. Backfills write only into empty fields.
 - Vibe apps: fetch the live files before editing, upload with `publish=false`,
