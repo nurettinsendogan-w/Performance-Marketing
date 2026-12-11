@@ -22,14 +22,16 @@ Everything a new session needs to continue. The detailed log before
 ### Daily sync (unchanged)
 - Scheduled task "LinkedIn Ads daily sync (08:00 Istanbul)",
   `trig_01VNus8RCfne2ZUxmRm3qnJ9`, cron `0 5 * * *` UTC, environment
-  `linkedin-ads-sync` (`env_01LvCe1KMafD14J9i7Cg6kHT`). Created through the API,
+  `performance-ads-sync` (`env_01LvCe1KMafD14J9i7Cg6kHT`, renamed from `linkedin-ads-sync` on 2026-12-11). Created through the API,
   so it can't be edited from a chat session. Runbook: `linkedin-ads-mcp/sync/SYNC.md`.
 - Writes "Daily analysis · <date>" in Campaign Notes and commits `sync/state`.
 
-### LinkedIn Ads Pulse (Workiom vibe app)
-- Live **v9** (published 2026-12-06), https://w.workiom.com/interface/linkedin-ads-pulse/ ,
-  interface id `linkedin-ads-pulse`. Source: `pulse/` (byte-identical to v9 apart from
-  the CSV BOM, which the platform stores as the literal character instead of `﻿`).
+### Performance Ads dashboard (Workiom vibe app, formerly "LinkedIn Ads Pulse")
+- Live at https://w.workiom.com/interface/performance-ads/ , interface id **`performance-ads`**
+  (v1, published 2026-12-11; same code as the old v9 plus renamed titles). Source: `pulse/`
+  (byte-identical). The old interface `linkedin-ads-pulse` ("Performance Ads (old link)") now
+  serves a redirect (v10); its v9 is the last full dashboard there, kept for rollback.
+  Interface ids can't be renamed in Workiom, hence the new interface.
 - English UI; sidebar tabs: Overview, Fix list, Post-click, Lead forms,
   Creative & audience, Periods, Actions, Changes.
 - **Overview:** health band with a ring per stage; metric scorecards, each judged
@@ -51,7 +53,7 @@ Everything a new session needs to continue. The detailed log before
 - Pausing directly from the dashboard was **dropped by the owner on 2026-12-06**.
 - Preview with sample data: https://claude.ai/artifact/CtDRtZDrMu3eR9f44ChbGW
 
-### Workiom IDs (LinkedIn Ads app `d68fd389-a278-4864-823d-0cce7d894b9f`)
+### Workiom IDs ("Performance Ads" app `d68fd389-a278-4864-823d-0cce7d894b9f`, named "LinkedIn Ads" until 2026-12-11)
 | List | ID |
 |---|---|
 | Performance Results | b093f78e-b6d3-4414-b163-61ad60831669 |
@@ -102,6 +104,12 @@ Other field ids used by Pulse are in `pulse/app.js` (`F` map).
    environment secrets, refresh step in the sync).
 
 ## Log
+### 2026-12-11
+- Owner renamed the Workiom app "LinkedIn Ads" → **"Performance Ads"** and the cloud
+  environment `linkedin-ads-sync` → **`performance-ads-sync`**, and the vibe app "LinkedIn Ads
+  Pulse" → **"Performance Ads"**. The dashboard moved to a new interface `performance-ads`
+  (in-page titles renamed); the old URL redirects. Workiom app and list IDs are unchanged, so the
+  sync and Pulse keep working (both use IDs, not names).
 ### 2026-12-09
 - Context moved to this repo (`performance-marketing`). Code stays in `linkedin-ads-mcp`.
 ### 2026-12-06
