@@ -35,8 +35,9 @@ Read `README.md` first, then the project folder you are working in
 - Read and write Workiom **records** only through the Workiom MCP connector.
 - Workiom **structure** (lists, fields, views, forms, layouts, automations, reports) is
   built with `nurettinsendogan-w/workiom-builder` (spec → `validate_spec.py` →
-  `dry_run.py` → `main.py build`). Specs live in `Workiom/apps/` here, builder state in
-  `Workiom/state/`. Live builds run as one-off scheduled tasks in `performance-ads-sync`,
+  `dry_run.py` → `main.py build`). Specs and builder state live in
+  `nurettinsendogan-w/workiom-builder-projects`, `projects/W-Performance-Ads/` (apps/, state/),
+  which also keeps a full record of this work (README, MEMORY.md, context/). Live builds run as one-off scheduled tasks in `performance-ads-sync`,
   which holds `WORKIOM_API_KEY` (owner's decision, 2026-12-11); never in chat or files.
   The builder matches by name, only creates, and re-applies app icon/colour/description:
   keep those equal to the live app.
