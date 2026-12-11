@@ -6,27 +6,31 @@ note, and a dashboard. No browser access is used; everything goes through the AP
 
 ## Setup checklist
 
-Never paste a token, secret or developer token into the chat; enter them into the
+Never paste a token or secret into the chat; enter them into the
 cloud environment yourself.
 
 ### Owner
-- [ ] **Manager (MCC) account.** Create one if there is none, and link Workiom's
-      Google Ads account(s) to it.
-- [ ] **Developer token.** In the MCC: Admin › API Center. The first token only
-      works with test accounts; apply for **Basic access** to read the real
-      account (approval can take a few days, start early).
-- [ ] **Google Cloud project.** Enable the **Google Ads API**; create an OAuth
-      client (type: Desktop app). Consent screen: Internal if the Workspace allows it.
-- [ ] **Account IDs** (not secret, may be written in chat or here):
-  - customer ID of each ad account to report: `xxx-xxx-xxxx`
-  - MCC ID (login-customer-id): `xxx-xxx-xxxx`
-  - which operations they belong to (TR / KSA / SYR); each is reported separately
-- [ ] **Refresh token.** Done together: Claude gives a one-time local command, the
-      owner signs in with a Google user that can see the ad account, scope
+Google retired developer tokens on 2026-09-09: access levels now belong to the
+Google Cloud project, and no manager (MCC) account or API Center is needed
+(source: developers.google.com/google-ads/api/docs/api-policy, read 2026-12-11).
+
+- [ ] **Google Cloud project** with an active billing account (free-trial or
+      disabled billing can get access applications rejected; the API itself is free).
+- [ ] **Enable the Google Ads API** in the project: this grants Test access
+      (test accounts only).
+- [ ] **Apply for Explorer access** at
+      https://console.cloud.google.com/google/ads-apis/overview : automated review
+      in most cases, up to 2,880 operations/day on real accounts, enough for a
+      daily sync. Basic access (15,000/day) needs brand verification; only if needed.
+- [ ] **OAuth client** (Desktop app), consent screen Internal, or External set to
+      "In production" (in "Testing", refresh tokens expire after 7 days); scope
       `https://www.googleapis.com/auth/adwords`.
-- [ ] **Cloud environment.** Enter developer token, OAuth client ID + secret and
-      refresh token into the environment; network access must allow
-      `googleads.googleapis.com` and `oauth2.googleapis.com`.
+- [ ] **Refresh token**: one-time local command, signed in with a Google user
+      that can see the ad account.
+- [ ] **Account IDs** (not secret): customer ID of each ad account to report, and
+      which operation it belongs to (TR / KSA / SYR); each is reported separately.
+- [ ] **Cloud environment**: enter OAuth client ID + secret and refresh token;
+      network access must allow `googleads.googleapis.com` and `oauth2.googleapis.com`.
 
 ### Claude
 - [ ] Read-only connection test (list accessible customers, one GAQL query).
