@@ -27,6 +27,8 @@ Read `README.md` first, then the project folder you are working in
 ## Workiom
 - The Workiom app for paid media is **"Performance Ads"**
   (`d68fd389-a278-4864-823d-0cce7d894b9f`; named "LinkedIn Ads" until 2026-12-11).
+  Its dashboard is the vibe app **"Performance Ads"** (interface id `linkedin-ads-pulse`,
+  named "LinkedIn Ads Pulse" until 2026-12-11).
   Always refer to apps and lists by ID in code and runbooks, never by name.
 - Read and write Workiom only through the Workiom MCP connector.
 - Never delete Workiom records. Never resend a create batch; check what already

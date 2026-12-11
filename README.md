@@ -8,10 +8,10 @@ Owner: Nurettin Şendoğan.
 Playbook/                     How we connect an ad platform to Workiom (reusable)
   ad-platform-to-workiom.md
 Projects/
-  LinkedIn-Ads/               Live: daily sync, Workiom app, LinkedIn Ads Pulse dashboard
+  LinkedIn-Ads/               Live: daily sync, Workiom app, Performance Ads dashboard
     README.md                 What it is, where the code runs, links
     CONTEXT.md                Full current state, IDs, decisions, open items
-    pulse/                    Source of the "LinkedIn Ads Pulse" Workiom vibe app (live version)
+    pulse/                    Source of the "Performance Ads" dashboard (vibe app `linkedin-ads-pulse`, live version)
   Google-Ads/                 Next: not started
     README.md
 ```

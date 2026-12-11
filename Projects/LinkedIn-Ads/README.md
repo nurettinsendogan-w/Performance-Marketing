@@ -1,8 +1,8 @@
 # LinkedIn Ads
 
 LinkedIn Ads for the **Workiom Türkiye** ad account (514485766), synced daily
-into the Workiom "Performance Ads" app and shown in the **LinkedIn Ads Pulse**
-dashboard.
+into the Workiom "Performance Ads" app and shown in the **Performance Ads** dashboard (Workiom vibe app, interface id
+`linkedin-ads-pulse`; named "LinkedIn Ads Pulse" until 2026-12-11).
 
 | Part | Where it lives |
 |---|---|

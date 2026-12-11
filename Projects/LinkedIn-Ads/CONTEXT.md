@@ -26,7 +26,7 @@ Everything a new session needs to continue. The detailed log before
   so it can't be edited from a chat session. Runbook: `linkedin-ads-mcp/sync/SYNC.md`.
 - Writes "Daily analysis · <date>" in Campaign Notes and commits `sync/state`.
 
-### LinkedIn Ads Pulse (Workiom vibe app)
+### Performance Ads dashboard (Workiom vibe app, formerly "LinkedIn Ads Pulse")
 - Live **v9** (published 2026-12-06), https://w.workiom.com/interface/linkedin-ads-pulse/ ,
   interface id `linkedin-ads-pulse`. Source: `pulse/` (byte-identical to v9 apart from
   the CSV BOM, which the platform stores as the literal character instead of `﻿`).
@@ -97,14 +97,17 @@ Other field ids used by Pulse are in `pulse/app.js` (`F` map).
 3. Check the first real "Suggest pause" task: is it assigned to Oğuzhan? (The
    email format for the Assignee field is untested on live Workiom.)
 4. Confirm Oğuzhan (Workiom Member) can create Tasks records from Pulse.
-5. Look at Pulse with real data together (baseline period, Fix list thresholds).
-6. Optional: automatic token refresh (client ID, secret and refresh token as
+5. Next dashboard version: rename the in-page title/brand ("LinkedIn Ads Pulse", "Ads Pulse")
+   and the Actions text "The LinkedIn Ads › Tasks list" to match "Performance Ads".
+6. Look at Pulse with real data together (baseline period, Fix list thresholds).
+7. Optional: automatic token refresh (client ID, secret and refresh token as
    environment secrets, refresh step in the sync).
 
 ## Log
 ### 2026-12-11
 - Owner renamed the Workiom app "LinkedIn Ads" → **"Performance Ads"** and the cloud
-  environment `linkedin-ads-sync` → **`performance-ads-sync`**. IDs are unchanged, so the
+  environment `linkedin-ads-sync` → **`performance-ads-sync`**, and the vibe app "LinkedIn Ads
+  Pulse" → **"Performance Ads"** (interface id and URL unchanged). IDs are unchanged, so the
   sync and Pulse keep working (both use IDs, not names).
 ### 2026-12-09
 - Context moved to this repo (`performance-marketing`). Code stays in `linkedin-ads-mcp`.
