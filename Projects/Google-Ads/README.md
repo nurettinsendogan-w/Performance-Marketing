@@ -1,7 +1,8 @@
 # Google Ads
 
 Goal: the same shape as LinkedIn Ads (see `../../Playbook/ad-platform-to-workiom.md`):
-a Workiom "Google Ads" app, a daily sync from the Google Ads API with an analysis
+Google Ads lists in the Workiom "Performance Ads" app (inference from the
+rename; to confirm with the owner), a daily sync from the Google Ads API with an analysis
 note, and a dashboard. No browser access is used; everything goes through the API.
 
 ## Setup checklist
@@ -36,7 +37,7 @@ Google Cloud project, and no manager (MCC) account or API Center is needed
 
 ### Claude
 - [ ] Read-only connection test (list accessible customers, one GAQL query).
-- [ ] Plan the Workiom "Google Ads" app: lists, fields, IDs (owner creates the app
+- [ ] Plan the Google Ads lists in "Performance Ads": lists, fields, IDs (owner creates the app
       and lists in Workiom; Claude writes records only).
 - [ ] Sync code + `SYNC.md` runbook (code location to decide: a new repo, or a
       `sync/` folder here with the scheduled task created against this repo).

@@ -1,7 +1,7 @@
 # LinkedIn Ads
 
 LinkedIn Ads for the **Workiom Türkiye** ad account (514485766), synced daily
-into the Workiom "LinkedIn Ads" app and shown in the **LinkedIn Ads Pulse**
+into the Workiom "Performance Ads" app and shown in the **LinkedIn Ads Pulse**
 dashboard.
 
 | Part | Where it lives |
@@ -9,7 +9,7 @@ dashboard.
 | MCP server + daily sync code | repo `nurettinsendogan-w/linkedin-ads-mcp` (`src/`, `sync/`) |
 | Sync runbook | `linkedin-ads-mcp/sync/SYNC.md` |
 | Detailed history up to 2026-12-06 | `linkedin-ads-mcp/HISTORY.md` |
-| Workiom app | "LinkedIn Ads" (`d68fd389-a278-4864-823d-0cce7d894b9f`) |
+| Workiom app | "Performance Ads" (`d68fd389-a278-4864-823d-0cce7d894b9f`; named "LinkedIn Ads" until 2026-12-11) |
 | Dashboard (live) | https://w.workiom.com/interface/linkedin-ads-pulse/ |
 | Dashboard source | `pulse/` in this folder (matches live v9) |
 | State, IDs, decisions, open items | `CONTEXT.md` in this folder |

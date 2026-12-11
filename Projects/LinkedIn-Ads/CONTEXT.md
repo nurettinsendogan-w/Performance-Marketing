@@ -51,7 +51,7 @@ Everything a new session needs to continue. The detailed log before
 - Pausing directly from the dashboard was **dropped by the owner on 2026-12-06**.
 - Preview with sample data: https://claude.ai/artifact/CtDRtZDrMu3eR9f44ChbGW
 
-### Workiom IDs (LinkedIn Ads app `d68fd389-a278-4864-823d-0cce7d894b9f`)
+### Workiom IDs ("Performance Ads" app `d68fd389-a278-4864-823d-0cce7d894b9f`, named "LinkedIn Ads" until 2026-12-11)
 | List | ID |
 |---|---|
 | Performance Results | b093f78e-b6d3-4414-b163-61ad60831669 |
@@ -102,6 +102,10 @@ Other field ids used by Pulse are in `pulse/app.js` (`F` map).
    environment secrets, refresh step in the sync).
 
 ## Log
+### 2026-12-11
+- Owner renamed the Workiom app "LinkedIn Ads" → **"Performance Ads"** and the cloud
+  environment `linkedin-ads-sync` → **`performance-ads-sync`**. IDs are unchanged, so the
+  sync and Pulse keep working (both use IDs, not names).
 ### 2026-12-09
 - Context moved to this repo (`performance-marketing`). Code stays in `linkedin-ads-mcp`.
 ### 2026-12-06

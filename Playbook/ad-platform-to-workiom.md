@@ -3,7 +3,7 @@
 The shape that works for LinkedIn Ads; reuse it for Google Ads and others.
 
 ## 1. Workiom app
-- One app per platform, with lists that mirror the platform's hierarchy
+- One Workiom app, "Performance Ads", with lists per platform that mirror the platform's hierarchy
   (Accounts → Campaigns → Ad Sets/Ad Groups → Ads), plus:
   - **Performance Results:** one row per entity per day, keyed by a Result ID
     like `<level>-<platformId>-<YYYY-MM-DD>`, so re-runs update rows instead of
