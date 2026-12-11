@@ -31,7 +31,7 @@ Google Cloud project, and no manager (MCC) account or API Center is needed
 - [x] **Account IDs** (from the connection test, 2026-12-11; operation to confirm with the owner):
   | Customer ID | Name | Currency / time zone | State |
   |---|---|---|---|
-  | 362-943-7217 | Workiom | TRY, Europe/Istanbul | **active**: 10 campaigns (`TR_` names → TR operation, inference) |
+  | 362-943-7217 | Workiom | TRY, Europe/Istanbul | **active**: 10 campaigns (several target countries; operation = campaign name prefix) |
   | 413-569-3566 | Workiom (OLD) | TRY, Europe/Istanbul | 68 campaigns, no delivery in the last 7 days; **excluded for now** (owner, 2026-12-11) |
   | 290-213-4866 | — | — | `CUSTOMER_NOT_ENABLED` (not active / not set up, inference) |
 - [x] **Cloud environment** `performance-ads-sync`: OAuth client ID + secret and
