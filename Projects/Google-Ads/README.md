@@ -40,7 +40,7 @@ Google Cloud project, and no manager (MCC) account or API Center is needed
       `sync/` folder here with the scheduled task created against this repo).
 - [ ] Daily scheduled task, analysis note, dashboard.
 
-## While the developer token is pending
+## While API access is pending
 Export from Google Ads (Reports › predefined or custom, daily, segmented by
 campaign / ad group / ad, CSV) and upload it to the chat. That is enough to
 design the Workiom app and write a first analysis; the API sync then fills the
