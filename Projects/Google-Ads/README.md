@@ -17,26 +17,32 @@ Google Cloud project, and no manager (MCC) account or API Center is needed
 
 - [ ] **Google Cloud project** with an active billing account (free-trial or
       disabled billing can get access applications rejected; the API itself is free).
-- [ ] **Enable the Google Ads API** in the project: this grants Test access
+- [x] **Enable the Google Ads API** in the project: this grants Test access
       (test accounts only).
-- [ ] **Apply for Explorer access** at
+- [x] **Apply for Explorer access** at
       https://console.cloud.google.com/google/ads-apis/overview : automated review
       in most cases, up to 2,880 operations/day on real accounts, enough for a
       daily sync. Basic access (15,000/day) needs brand verification; only if needed.
-- [ ] **OAuth client** (Desktop app), consent screen Internal, or External set to
+- [x] **OAuth client** (Desktop app), consent screen Internal, or External set to
       "In production" (in "Testing", refresh tokens expire after 7 days); scope
       `https://www.googleapis.com/auth/adwords`.
 - [x] **Refresh token**: one-time local command, signed in with a Google user
       that can see the ad account.
-- [ ] **Account IDs** (not secret): customer ID of each ad account to report, and
-      which operation it belongs to (TR / KSA / SYR); each is reported separately.
+- [x] **Account IDs** (from the connection test, 2026-12-11; operation to confirm with the owner):
+  | Customer ID | Name | Currency / time zone | State |
+  |---|---|---|---|
+  | 362-943-7217 | Workiom | TRY, Europe/Istanbul | **active**: 10 campaigns (`TR_` names → TR operation, inference) |
+  | 413-569-3566 | Workiom (OLD) | TRY, Europe/Istanbul | 68 campaigns, no delivery in the last 7 days |
+  | 290-213-4866 | — | — | `CUSTOMER_NOT_ENABLED` (not active / not set up, inference) |
 - [x] **Cloud environment** `performance-ads-sync`: OAuth client ID + secret and
       refresh token entered as `GOOGLE_ADS_CLIENT_ID`, `GOOGLE_ADS_CLIENT_SECRET`,
       `GOOGLE_ADS_REFRESH_TOKEN` (2026-12-11);
       network access must allow `googleads.googleapis.com` and `oauth2.googleapis.com`.
 
 ### Claude
-- [ ] Read-only connection test (list accessible customers, one GAQL query).
+- [x] Read-only connection test, 2026-12-11: **connected**. API v23, OAuth refresh OK, no
+      developer-token header needed, production data readable. Result in Workiom Campaign Notes
+      "Google Ads connection test · 2026-12-11".
 - [ ] Plan the Google Ads lists in "Performance Ads": lists, fields, IDs (owner creates the app
       and lists in Workiom; Claude writes records only).
 - [ ] Sync code + `SYNC.md` runbook (code location to decide: a new repo, or a
