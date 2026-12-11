@@ -1,7 +1,7 @@
 "use strict";
 
 /* =====================================================================
-   LinkedIn Ads Pulse v2 — Workiom Türkiye ad account
+   Performance Ads dashboard (formerly LinkedIn Ads Pulse) — Workiom Türkiye ad account
    Lists and field ids come from live schema discovery (LinkedIn Ads app
    d68fd389-a278-4864-823d-0cce7d894b9f, 6 Dec 2026).
    ===================================================================== */
@@ -1423,7 +1423,7 @@ $("#confirm-form").addEventListener("submit", async ev => {
   const w = windowOf(state.days);
   const who = state.me?.name || state.me?.email || "Someone";
   const notes = [
-    `${who} suggested pausing this ad (from LinkedIn Ads Pulse). Please review it and pause it in Campaign Manager if you agree.`,
+    `${who} suggested pausing this ad (from the Performance Ads dashboard). Please review it and pause it in Campaign Manager if you agree.`,
     `LinkedIn Ad ID: ${adLinkedIn || "unknown"}`,
     `Ad set: ${f.adSetName}`, `Campaign: ${f.campName}`,
     `Range ${w.start} – ${w.end}: spend ${fTRY(m.spend)}, impressions ${fInt(m.imp)}, clicks ${fInt(m.clk)}, CTR ${fPct(m.ctr)}, site clicks ${fInt(m.lpc)}, form opens ${fInt(m.lfo)}, conversions ${fInt(m.conv)}, leads ${fInt(m.leads)}.`,
