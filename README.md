@@ -11,7 +11,7 @@ Projects/
   LinkedIn-Ads/               Live: daily sync, Workiom app, Performance Ads dashboard
     README.md                 What it is, where the code runs, links
     CONTEXT.md                Full current state, IDs, decisions, open items
-    pulse/                    Source of the "Performance Ads" dashboard (vibe app `linkedin-ads-pulse`, live version)
+    pulse/                    Source of the "Performance Ads" dashboard (vibe app `performance-ads`, live version)
   Google-Ads/                 Next: not started
     README.md
 ```
